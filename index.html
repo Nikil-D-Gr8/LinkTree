@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Nikil Paul's link tree — a conspiracy-grade collection of all the important links, pinned to a corkboard.">
+  <meta name="theme-color" content="#c4956a">
+  <title>Nikil Paul — Link Board (CLASSIFIED)</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- js-yaml for parsing the YAML config client-side -->
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+</head>
+
+<body>
+
+  <!-- Ambient doodles -->
+  <div class="doodle doodle-1">🔍</div>
+  <div class="doodle doodle-2">📎</div>
+  <div class="doodle doodle-3">🗂️</div>
+  <div class="doodle doodle-4">☕</div>
+
+  <div class="corkboard" id="corkboard">
+    <div class="loading" id="loading">ACCESSING CLASSIFIED FILES</div>
+  </div>
+
+  <script>
+    /**
+     * Conspiracy Corkboard LinkTree
+     * Reads links.yaml and renders them as pinned notes on a corkboard.
+     */
+    (function () {
+      const YAML_URL = 'links.yaml';
+      const corkboard = document.getElementById('corkboard');
+      const loading = document.getElementById('loading');
+
+      // Decorative extras applied pseudo-randomly per card index
+      const decorations = [
+        { tape: ['top-left'], coffee: 'stain-1' },
+        { tape: ['top-right'], coffee: null },
+        { tape: [], coffee: 'stain-2' },
+        { tape: ['top-left', 'top-right'], coffee: null },
+        { tape: [], coffee: 'stain-1' },
+        { tape: ['top-right'], coffee: 'stain-2' },
+      ];
+
+      async function loadLinks() {
+        try {
+          const response = await fetch(YAML_URL);
+          if (!response.ok) throw new Error(`Failed to load ${YAML_URL}`);
+          const yamlText = await response.text();
+          const config = jsyaml.load(yamlText);
+          render(config);
+        } catch (err) {
+          console.error(err);
+          renderError(err.message);
+        }
+      }
+
+      function render(config) {
+        loading.remove();
+
+        const { profile = {}, links = [] } = config;
+
+        // ---- Header ----
+        const header = document.createElement('header');
+        header.className = 'case-header';
+        header.innerHTML = `
+          <div class="case-file-stamp">
+            <h1 class="profile-name">${escapeHtml(profile.name || 'Unknown Subject')}</h1>
+            <p class="profile-tagline">${escapeHtml(profile.tagline || '')}</p>
+            <p class="case-subtitle">${escapeHtml(profile.subtitle || '')}</p>
+          </div>
+        `;
+        corkboard.appendChild(header);
+
+        // ---- Links Grid ----
+        const grid = document.createElement('div');
+        grid.className = 'links-grid';
+        grid.id = 'links-grid';
+
+        links.forEach((link, i) => {
+          const card = createCard(link, i);
+          grid.appendChild(card);
+        });
+
+        corkboard.appendChild(grid);
+
+        // ---- Footer ----
+        const footer = document.createElement('footer');
+        footer.className = 'footer-note';
+        footer.innerHTML = `
+          <div class="footer-paper">
+            <p class="footer-text">
+              If you're reading this, <em>it's already too late</em>.<br>
+              All links verified as of ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}.
+              who am i kidding, they aren't ;)
+            </p>
+          </div>
+        `;
+        corkboard.appendChild(footer);
+      }
+
+      function createCard(link, index) {
+        const card = document.createElement('div');
+        card.className = 'link-card';
+
+        const deco = decorations[index % decorations.length];
+        const pinColor = link.pin_color || 'red';
+
+        // Build inner HTML
+        let html = '';
+
+        // Pushpin
+        html += `<div class="pushpin ${pinColor}"></div>`;
+
+        // Tape strips
+        deco.tape.forEach(pos => {
+          html += `<div class="tape-strip ${pos}"></div>`;
+        });
+
+        // Coffee stain
+        if (deco.coffee) {
+          html += `<div class="coffee-stain ${deco.coffee}"></div>`;
+        }
+
+        // Paper note (the actual link)
+        html += `
+          <a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" class="card-paper">
+            <h2 class="card-title">${escapeHtml(link.title)}</h2>
+            <p class="card-description">${escapeHtml(link.description)}</p>
+            <p class="card-url">${escapeHtml(link.url)}</p>
+          </a>
+        `;
+
+        // Investigator note
+        if (link.note) {
+          html += `<div class="investigator-note">${escapeHtml(link.note)}</div>`;
+        }
+
+        card.innerHTML = html;
+        return card;
+      }
+
+      function renderError(message) {
+        loading.remove();
+        corkboard.innerHTML += `
+          <div class="error-card">
+            <h2>🚨 CASE FILE CORRUPTED</h2>
+            <p>Could not load the link data.<br>
+            <small style="font-family: 'Special Elite', monospace; color: #999;">${escapeHtml(message)}</small></p>
+          </div>
+        `;
+      }
+
+      function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      // Kick it off
+      loadLinks();
+    })();
+  </script>
+
+</body>
+
+</html>

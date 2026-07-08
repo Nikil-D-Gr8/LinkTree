@@ -1,0 +1,44 @@
+# LinkTree Configuration
+# Add, remove, or edit links here. The page will pick them up automatically.
+
+profile:
+  name: "Nikil Paul"
+  tagline: "I swear these are all connected..."
+  subtitle: "CASE FILE #14580085 — DO NOT DISTRIBUTE"
+
+links:
+  - url: "https://blog.nikilpaul.com"
+    title: "📝 The Blog"
+    description: "Read at your own risk"
+    pin_color: "red"
+    note: "SUSPECT WRITES HERE REGULARLY"
+
+  - url: "https://gitea.nikilpaul.com"
+    title: "🐙 Gitea"
+    description: "Self-hosted git. Because GitHub is too mainstream and i like seeing green boxes"
+    pin_color: "blue"
+    note: "SOURCE CODE — HANDLE WITH CARE"
+
+  - url: "https://ittool.nikilpaul.com"
+    title: "🔧 IT Tool"
+    description: "Useful IT utilities. No, it's not a cheatsheet, maybe I should host one, someday for sure..."
+    pin_color: "green"
+    note: "WHAT IS HE BUILDING IN THERE?"
+
+  - url: "https://nametool.nikilpaul.com"
+    title: "🏷️ Name Tool"
+    description: "Resource naming conventions. Yes, naming things IS hard."
+    pin_color: "yellow"
+    note: "OBSESSED WITH NAMING THINGS"
+
+  - url: "https://nikilpaul.com"
+    title: "🏠 Main Site"
+    description: "The mothership. Ground zero. Home base. Dont ask me why here is a link to the site on the SITE."
+    pin_color: "red"
+    note: "⚠️ THE HUB OF OPERATIONS"
+
+  - url: "https://paste.nikilpaul.com"
+    title: "📋 Pastebin"
+    description: "Self-hosted paste service. [unencrpted just like instagram chats]"
+    pin_color: "purple"
+    note: "ENCRYPTED MESSAGES??"
