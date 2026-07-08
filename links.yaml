@@ -42,3 +42,9 @@ links:
     description: "Self-hosted paste service. [unencrypted just like instagram chats]"
     pin_color: "purple"
     note: "ENCRYPTION MESSAGES WHEN??"
+
+  - url: "https://mc.nikilpaul.com"
+    title: " Minecraft"
+    description: "Minecraft server when?"
+    pin_color: "green"
+    note: "CREATIVE MODE FS""
