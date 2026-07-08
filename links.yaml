@@ -4,7 +4,7 @@
 profile:
   name: "Nikil Paul"
   tagline: "I swear these are all connected..."
-  subtitle: "CASE FILE #14580085 — DO NOT DISTRIBUTE"
+  subtitle: "CASE FILE #1480085 — DO NOT DISTRIBUTE"
 
 links:
   - url: "https://blog.nikilpaul.com"
@@ -43,8 +43,3 @@ links:
     pin_color: "purple"
     note: "ENCRYPTION MESSAGES WHEN??"
 
-  - url: "https://mc.nikilpaul.com"
-    title: " Minecraft"
-    description: "Minecraft server when?"
-    pin_color: "green"
-    note: "CREATIVE MODE FS""
